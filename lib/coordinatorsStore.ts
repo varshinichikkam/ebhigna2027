@@ -17,41 +17,83 @@ export interface StudentCoordinatorInfo {
   image: string;
 }
 
+export interface TechMediaCoordinatorInfo {
+  name: string;
+  roll_no: string;
+}
+
 export const hodCoordinator: HodCoordinator = {
   name: 'Mrs. K. Lakshmi Viveka',
   designation: 'Associate Professor & Head of the Department, CSE (AI)',
-  image:
-    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
+  image: '/hod.jpeg',
 };
 
 export const facultyCoordinators: FacultyCoordinatorInfo[] = [
   {
-    name: 'Mr. Krishna Chaitanya P',
+    name: 'Mr. P. Krishna Chaitanya',
     designation: 'Assistant Professor · Dept. of CSE (AI)',
-    image:
-      'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
+    image: '/kc.png',
   },
   {
     name: 'Mrs. T. Tejasvi',
     designation: 'Assistant Professor · Dept. of CSE (AI)',
-    image:
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
+    image: '/tejumam.png',
   },
 ];
 
 export const studentCoordinators: StudentCoordinatorInfo[] = [
   {
-    name: 'Ch. S. Varshini',
-    roll_no: '23A51A4301',
+    name: 'Chikkam Santhoshi Varshini',
+    roll_no: '24A31A43D8',
     mobile: '7288848831',
-    image:
-      'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
+    image: '/varshini.png',
   },
   {
     name: 'O. Rama Krishna',
-    roll_no: '23A51A4302',
-    mobile: '1234567890',
-    image:
-      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
+    roll_no: '24A31A4356',
+    mobile: '6281757647',
+    image: '/rk.jpeg',
+  },
+];
+
+export const techCoordinators: TechMediaCoordinatorInfo[] = [
+  {
+    name: 'Joga Poorna Venkata Sai Ganesh',
+    roll_no: '24A31A43A6',
+  },
+  {
+    name: 'Ruttala Kasi Viswanadh',
+    roll_no: '24A31A43C4',
+  },
+  {
+    name: 'K Durga Manognya',
+    roll_no: '24A31A4377',
+  },
+];
+
+export const mediaCoordinators: TechMediaCoordinatorInfo[] = [
+  {
+    name: 'Kondeti Purna Aravind Gowd',
+    roll_no: '24A31A43H1',
+  },
+  {
+    name: 'Gubbala Hishanth Kumar',
+    roll_no: '25A35A4317',
+  },
+  {
+    name: 'Praveen Ram Veer',
+    roll_no: '24A31A43B9',
+  },
+  {
+    name: 'Rai Nooka raju',
+    roll_no: '24A31A43C1',
+  },
+  {
+    name: 'V. Joshika Akshaya Lakshmi Chaitanya',
+    roll_no: '24A31A4331',
+  },
+  {
+    name: 'N.A.Venkat',
+    roll_no: '24A31A43B4',
   },
 ];

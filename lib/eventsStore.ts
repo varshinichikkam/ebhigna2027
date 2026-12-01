@@ -11,6 +11,11 @@ export interface StudentCoordinator {
   roll_no: string;
 }
 
+export interface SubCoordinator {
+  name: string;
+  roll_no: string;
+}
+
 export interface Event {
   id: number;
   event_title: string;
@@ -21,6 +26,7 @@ export interface Event {
   guidelines: string[];
   event_faculty_coordinator: FacultyCoordinator[];
   event_student_coordinators: StudentCoordinator[];
+  event_sub_coordinators: SubCoordinator[];
 }
 
 export const events: Event[] = [
@@ -32,7 +38,8 @@ export const events: Event[] = [
     sub_heading: 'Four Clues. One Connection.',
     description:
       'Clue Fusion is a fun and brain-teasing game where participants are given four related words or clues and must identify the single concept that connects all of them. The challenge is to think logically, recognize patterns, and find the common theme.\n\nExample: Neural Network • Recurrent Network • Layers • Connections → Deep Learning',
-    registration_link: 'https://www.pragati.ac.in/strides2k27/',
+    registration_link:
+      'https://docs.google.com/forms/d/e/1FAIpQLSc4JemTAMoYozToZkDZXucxBWl68g68WQ8EH9AvpfhmzUdnhw/viewform?usp=header',
 
     guidelines: [
       'Participants must identify the common concept connecting four given clues.',
@@ -45,26 +52,46 @@ export const events: Event[] = [
 
     event_faculty_coordinator: [
       {
-        name: 'Dr. Faculty Name',
-        image:
-          'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80',
-        designation: 'Associate Professor',
+        name: 'Mr. T. Jagadeesh',
+        image: '/jagadeeshsir.jpeg',
+        designation: 'Assistant Professor',
         dept: 'Department of CSE (AI)',
       },
     ],
 
     event_student_coordinators: [
       {
-        name: 'Student Coordinator 1',
-        image:
-          'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0501',
+        name: 'Amara Sri loukya',
+        image: '/cluefusionc1.jpeg',
+        roll_no: '24A31A4367',
       },
       {
-        name: 'Student Coordinator 2',
-        image:
-          'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0502',
+        name: 'Sesetti Hima Priyanka',
+        image: '/cluefusionc2.jpeg',
+        roll_no: '24A31A4394',
+      },
+    ],
+
+    event_sub_coordinators: [
+      {
+        name: 'Asritha Mani Narlajarla',
+        roll_no: '24A31A43F3',
+      },
+      {
+        name: 'M.Venakata Pardhu',
+        roll_no: '24A31A43H6',
+      },
+      {
+        name: 'Padamavathi sana',
+        roll_no: '24A31A4326',
+      },
+      {
+        name: 'R. V. Manikanta',
+        roll_no: '24A31A43J3',
+      },
+      {
+        name: 'K.Niharika',
+        roll_no: '24A31A43E6',
       },
     ],
   },
@@ -77,7 +104,8 @@ export const events: Event[] = [
     sub_heading: 'Debug Your Way to Glory',
     description:
       'BUG2GOLD is a coding challenge event where participants test their programming skills, logical thinking, debugging ability, and problem-solving speed through three exciting rounds. From finding errors to solving hidden problems and recreating code from outputs, participants must prove their coding skills to reach the gold!',
-    registration_link: 'https://www.pragati.ac.in/strides2k27/',
+    registration_link:
+      'https://docs.google.com/forms/d/e/1FAIpQLSc4JemTAMoYozToZkDZXucxBWl68g68WQ8EH9AvpfhmzUdnhw/viewform?usp=header',
 
     guidelines: [
       'Participants must compete in three challenging rounds.',
@@ -91,9 +119,8 @@ export const events: Event[] = [
 
     event_faculty_coordinator: [
       {
-        name: 'Dr. Faculty Name',
-        image:
-          'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80',
+        name: 'Mrs. K. Dharma Ratnam',
+        image: '/dharmamam.jpeg',
         designation: 'Assistant Professor',
         dept: 'Department of CSE (AI)',
       },
@@ -101,16 +128,41 @@ export const events: Event[] = [
 
     event_student_coordinators: [
       {
-        name: 'Student Coordinator 3',
-        image:
-          'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0503',
+        name: 'A.Manju Sri',
+        image: '/bug2goldc1.jpeg',
+        roll_no: '24A31A43D3',
       },
       {
-        name: 'Student Coordinator 4',
-        image:
-          'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0504',
+        name: 'P.Sri kavya',
+        image: '/bug2goldc2.jpeg',
+        roll_no: '25A25A4315',
+      },
+    ],
+
+    event_sub_coordinators: [
+      {
+        name: 'T. S. S. Lahari',
+        roll_no: '24A31A4327',
+      },
+      {
+        name: 'K.L.V.G.Harini',
+        roll_no: '24A31A4316',
+      },
+      {
+        name: 'Padala Navyasri',
+        roll_no: '24A31A43F4',
+      },
+      {
+        name: 'Kunapureddi Pavani',
+        roll_no: '25A35A4314',
+      },
+      {
+        name: 'Bhuvana Sree Megham',
+        roll_no: '24A31A43F0',
+      },
+      {
+        name: 'Ishana shikalgar',
+        roll_no: '24A31A43E2',
       },
     ],
   },
@@ -123,7 +175,8 @@ export const events: Event[] = [
     sub_heading: 'Turn Waste into Worth with AI!',
     description:
       'Prompt to Profit is an online event where participants receive a waste item and use AI tools to transform it into a useful, innovative, or valuable product. They showcase their idea and explain how AI helped them reinvent the waste.\n\nExample: A plastic bottle → AI-generated idea of a self-watering plant pot.',
-    registration_link: 'https://www.pragati.ac.in/strides2k27/',
+    registration_link:
+      'https://docs.google.com/forms/d/e/1FAIpQLSeA9ak3kpvH7sQpOl5OTqWp52wPbWY8_hVnTeDcC8IIyyEY9A/viewform?usp=publish-editor',
 
     guidelines: [
       'The event will be conducted in online mode.',
@@ -137,26 +190,46 @@ export const events: Event[] = [
 
     event_faculty_coordinator: [
       {
-        name: 'Dr. Faculty Name',
-        image:
-          'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80',
-        designation: 'Associate Professor',
+        name: 'Mr. D. Ramesh',
+        image: '/Rameshsir.png',
+        designation: 'Assistant Professor',
         dept: 'Department of CSE (AI)',
       },
     ],
 
     event_student_coordinators: [
       {
-        name: 'Student Coordinator 5',
-        image:
-          'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0505',
+        name: 'Penkey Reena Harshitha',
+        image: '/prompttoprofitc1.jpeg',
+        roll_no: '24A31A4387',
       },
       {
-        name: 'Student Coordinator 6',
-        image:
-          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0506',
+        name: 'Jyoshni Juthuka',
+        image: '/prompttoprofitc2.jpeg',
+        roll_no: '24A31A4313',
+      },
+    ],
+
+    event_sub_coordinators: [
+      {
+        name: 'M chandrakumar',
+        roll_no: '24A31A43B3',
+      },
+      {
+        name: 'Dasari Geethika',
+        roll_no: '24A31A4306',
+      },
+      {
+        name: 'K Rajyalakshmi',
+        roll_no: '24A31A4380',
+      },
+      {
+        name: 'M Abhirami',
+        roll_no: '24A31A4319',
+      },
+      {
+        name: 'Jetti Mehar Ramya Srinidhi',
+        roll_no: '24A31A4376',
       },
     ],
   },
@@ -169,7 +242,8 @@ export const events: Event[] = [
     sub_heading: 'Where Intelligence Meets Innovation.',
     description:
       'APEX AI: The Machine Mind Gallery is a project expo showcasing innovative AI-based projects. Participants present their intelligent solutions, demonstrate their models, and explore how AI can solve real-world problems through creativity and technology.',
-    registration_link: 'https://www.pragati.ac.in/strides2k27/',
+    registration_link:
+      'https://docs.google.com/forms/d/e/1FAIpQLSeSke6xu8Z_QTafFNFwY4H-s2UCxOs9YTwq27zPBFgWnW2iEw/viewform?usp=header',
 
     guidelines: [
       'Participants must present an AI-based project or working prototype.',
@@ -183,26 +257,46 @@ export const events: Event[] = [
 
     event_faculty_coordinator: [
       {
-        name: 'Dr. Faculty Name',
-        image:
-          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
-        designation: 'Professor',
+        name: 'Mr. B. Srinivas Rao',
+        image: '/srinivassir.png',
+        designation: 'Assistant Professor',
         dept: 'Department of CSE (AI)',
       },
     ],
 
     event_student_coordinators: [
       {
-        name: 'Student Coordinator 7',
-        image:
-          'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0507',
+        name: 'Rayudu Kala Naga Deepika',
+        image: '/apexaic1.jpeg',
+        roll_no: '24A31A4325',
       },
       {
-        name: 'Student Coordinator 8',
-        image:
-          'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80',
-        roll_no: '24A51A0508',
+        name: 'Md.Masthan Ahmed',
+        image: '/apexaic2.png',
+        roll_no: '24A31A43H7',
+      },
+    ],
+
+    event_sub_coordinators: [
+      {
+        name: 'Kotha . S. V. M. Sri Mourya',
+        roll_no: '24A31A43H3',
+      },
+      {
+        name: 'Nageswari Vasireddy',
+        roll_no: '24A31A4330',
+      },
+      {
+        name: 'Dasari Eesha sri',
+        roll_no: '24A31A4373',
+      },
+      {
+        name: 'Dudala Younis',
+        roll_no: '24A31A4307',
+      },
+      {
+        name: 'G Prathyusha',
+        roll_no: '24A31A4374',
       },
     ],
   },

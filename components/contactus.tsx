@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import { Mail, Phone, Send } from 'lucide-react';
-import {FaInstagram} from 'react-icons/fa'
+
 const WHATSAPP_TARGET = '917288848831';
 
 export default function ContactUs() {
@@ -79,55 +79,61 @@ export default function ContactUs() {
 
             {/* Direct Contact Channels */}
             <div className="mt-6 w-full space-y-3">
-              <a
-                href="tel:7288848831"
-                className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
-              >
+              <div className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-deep-emerald-green text-royal-gold shrink-0">
                   <Phone className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-bronze">Primary Mobile</p>
-                  <p className="text-sm sm:text-base font-semibold text-deep-emerald-green tabular-nums">
-                    7288848831
-                  </p>
+                  <p className="text-xs font-medium text-bronze">Primary Mobiles</p>
+                  <div className="flex flex-wrap items-center gap-x-2 text-sm sm:text-base font-semibold text-deep-emerald-green tabular-nums">
+                    <a
+                      href="tel:7288848831"
+                      className="hover:text-bronze transition-colors duration-150 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+                    >
+                      7288848831
+                    </a>
+                    <span className="text-bronze/60">,</span>
+                    <a
+                      href="tel:6281757647"
+                      className="hover:text-bronze transition-colors duration-150 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+                    >
+                      6281757647
+                    </a>
+                  </div>
                 </div>
-              </a>
+              </div>
 
               <a
-                href="tel:1234567890"
-                className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-deep-emerald-green text-royal-gold shrink-0">
-                  <Phone className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-bronze">Support Desk</p>
-                  <p className="text-sm sm:text-base font-semibold text-deep-emerald-green tabular-nums">
-                    1234567890
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/ebhigna_2k27?utm_source=qr&bqrl=MXh2Yzhmbno2YWdoMA=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-deep-emerald-green text-royal-gold shrink-0">
-                  <FaInstagram className="h-4 w-4" />
+                  <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                  >
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="18" cy="6" r="1" fill="currentColor" />
+                  </svg>
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-bronze">Instagram</p>
                   <p className="text-sm sm:text-base font-semibold text-deep-emerald-green truncate">
-                    @ebhigna2027
+                    EBHIGNA_2K27
                   </p>
                 </div>
               </a>
 
               <a
-                href="mailto:varshinichikkam@gmail.com"
+                href="mailto:ebhigna2k27@gmail.com"
                 className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-deep-emerald-green text-royal-gold shrink-0">
@@ -136,7 +142,7 @@ export default function ContactUs() {
                 <div className="min-w-0">
                   <p className="text-xs font-medium text-bronze">Email</p>
                   <p className="text-sm sm:text-base font-semibold text-deep-emerald-green break-all">
-                    varshinichikkam@gmail.com
+                    ebhigna2k27@gmail.com
                   </p>
                 </div>
               </a>

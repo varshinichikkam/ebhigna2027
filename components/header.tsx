@@ -38,7 +38,7 @@ export default function Header() {
             />
           </span>
           <span className="text-lg sm:text-xl font-bold tracking-wide text-royal-gold">
-            Ebhigna 2027
+            Ebhigna 2k27
           </span>
         </Link>
 

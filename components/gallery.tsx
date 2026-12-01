@@ -4,52 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { Sparkles } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-
-const ROW_ONE_IMAGES = [
-  {
-    src: '/ebhigna2027_hero1.jpeg',
-    alt: 'Strides 2K27 Ebhigna Symposium Banner',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80',
-    alt: 'Students gathered at tech symposium auditorium',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80',
-    alt: 'Collaborative workshop session with students',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80',
-    alt: 'Team brainstorming solutions during coding event',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=900&q=80',
-    alt: 'Hackathon and debugging desks in action',
-  },
-];
-
-const ROW_TWO_IMAGES = [
-  {
-    src: '/ebhigna2027_hero2.jpeg',
-    alt: 'Ebhigna Department of CSE AI Event Highlights',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
-    alt: 'Student innovators collaborating on project demo',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
-    alt: 'Audience engaged in keynote presentation',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80',
-    alt: 'Celebrating winning teams and achievements',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
-    alt: 'Coordinators reviewing presentation boards',
-  },
-];
+import { ROW_ONE_IMAGES, ROW_TWO_IMAGES } from '@/lib/galleryStore';
 
 export default function Gallery() {
   const shouldReduceMotion = useReducedMotion();
@@ -71,7 +26,7 @@ export default function Gallery() {
             Memories &amp; Gallery
           </h2>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-forest-green/90">
-            2025, every edition of Strides and Ebhigna has been stitched
+            Every edition of Strides and Ebhigna has been stitched
             together by late-night code sprints, spontaneous laughter between
             rounds, and the spark of seeing bold ideas come alive on stage.
             Revisit the moments, friendships, and creative milestones that

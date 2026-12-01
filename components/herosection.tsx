@@ -14,7 +14,7 @@ const HERO_SLIDES = [
   },
   {
     src: '/ebhigna2027_hero2.jpeg',
-    alt: 'Ebhigna 2027 Events and Coordinators Banner',
+    alt: 'Ebhigna 2k27 Events and Coordinators Banner',
   },
 ];
 
@@ -62,11 +62,11 @@ export default function HeroSection() {
           {/* Intro Text (Top on mobile without description; Top-Left on desktop with description) */}
           <div className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-end flex flex-col items-start text-left">
             <p className="text-sm sm:text-base font-semibold tracking-wide text-bronze">
-              Strides Since 2023
+              Strides Since 2007
             </p>
 
             <h1 className="mt-2.5 text-3xl sm:text-4xl xl:text-[2.75rem] font-bold leading-tight tracking-tight text-deep-emerald-green text-balance">
-              Ebhigna 2027 -{' '}
+              Ebhigna 2K27 -{' '}
               <span className="text-forest-green">
                 The Department of Artificial Intelligence
               </span>

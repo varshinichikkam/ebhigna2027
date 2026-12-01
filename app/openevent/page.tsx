@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowLeft, ArrowUpRight, Sparkles, User } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ChevronDown, Sparkles, User } from 'lucide-react';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { events } from '@/lib/eventsStore';
@@ -16,6 +16,7 @@ function OpenEventContent() {
   const event = events.find((item) => item.id === parsedId) ?? events[0];
 
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
+  const [isSubCoordinatorsOpen, setIsSubCoordinatorsOpen] = useState(false);
 
   const markFailed = (key: string) => {
     setFailedUrls((prev) => ({ ...prev, [key]: true }));
@@ -117,36 +118,34 @@ function OpenEventContent() {
                 return (
                   <div
                     key={`${coordinator.name}-${idx}`}
-                    className="min-w-[260px] w-[78%] shrink-0 snap-start sm:w-auto sm:min-w-0 overflow-hidden rounded-2xl border border-champagne-gold bg-champagne-white shadow-sm"
+                    className="min-w-[260px] w-[78%] shrink-0 snap-start sm:w-auto sm:min-w-0 rounded-2xl border border-champagne-gold bg-champagne-white p-6 text-center shadow-sm"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest-green">
+                    <div className="relative mx-auto mb-4 h-32 w-32 overflow-hidden rounded-full border-2 border-royal-gold bg-forest-green">
                       {!failedUrls[imgKey] && coordinator.image ? (
                         <Image
                           src={coordinator.image}
                           alt={coordinator.name}
                           fill
-                          sizes="(max-width: 640px) 78vw, (max-width: 1024px) 48vw, 38vw"
+                          sizes="128px"
                           className="object-cover object-top"
                           referrerPolicy="no-referrer"
                           onError={() => markFailed(imgKey)}
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center text-royal-gold">
-                          <User className="h-14 w-14" />
+                          <User className="h-9 w-9" />
                         </div>
                       )}
                     </div>
-                    <div className="p-5 sm:p-6">
-                      <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-deep-emerald-green">
-                        {coordinator.name}
-                      </h3>
-                      <p className="mt-1 text-sm sm:text-base font-semibold text-bronze">
-                        {coordinator.designation}
-                      </p>
-                      <p className="mt-0.5 text-sm text-forest-green/85">
-                        {coordinator.dept}
-                      </p>
-                    </div>
+                    <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-deep-emerald-green">
+                      {coordinator.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm sm:text-base font-medium text-forest-green/90">
+                      {coordinator.designation}
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-forest-green/85">
+                      {coordinator.dept}
+                    </p>
                   </div>
                 );
               })}
@@ -171,39 +170,82 @@ function OpenEventContent() {
                 return (
                   <div
                     key={`${student.roll_no}-${idx}`}
-                    className="min-w-[260px] w-[78%] shrink-0 snap-start sm:w-auto sm:min-w-0 overflow-hidden rounded-2xl border border-champagne-gold bg-champagne-white shadow-sm"
+                    className="min-w-[260px] w-[78%] shrink-0 snap-start sm:w-auto sm:min-w-0 rounded-2xl border border-champagne-gold bg-champagne-white p-6 text-center shadow-sm"
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-forest-green">
+                    <div className="relative mx-auto mb-4 h-28 w-28 overflow-hidden rounded-full border-2 border-royal-gold bg-forest-green">
                       {!failedUrls[imgKey] && student.image ? (
                         <Image
                           src={student.image}
                           alt={student.name}
                           fill
-                          sizes="(max-width: 640px) 78vw, (max-width: 1024px) 48vw, 28vw"
+                          sizes="112px"
                           className="object-cover object-top"
                           referrerPolicy="no-referrer"
                           onError={() => markFailed(imgKey)}
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center text-royal-gold">
-                          <User className="h-10 w-10" />
+                          <User className="h-8 w-8" />
                         </div>
                       )}
                     </div>
-                    <div className="p-4 sm:p-5">
-                      <h3 className="font-[family-name:var(--font-cormorant)] text-xl font-bold text-deep-emerald-green">
-                        {student.name}
-                      </h3>
-                      <p className="mt-1 text-xs sm:text-sm font-semibold text-bronze tabular-nums">
-                        {student.roll_no}
-                      </p>
-                    </div>
+                    <h3 className="font-[family-name:var(--font-cormorant)] text-2xl font-bold text-deep-emerald-green">
+                      {student.name}
+                    </h3>
+                    <p className="mt-1 text-sm font-semibold text-bronze tabular-nums">
+                      {student.roll_no}
+                    </p>
                   </div>
                 );
               })}
             </div>
           </section>
         </div>
+
+        {/* Subcoordinators Section */}
+        <section className="mt-12 sm:mt-14 border-t border-champagne-gold/60 pt-8">
+          {/* Mobile Tap Toggle */}
+          <button
+            type="button"
+            onClick={() => setIsSubCoordinatorsOpen((prev) => !prev)}
+            aria-expanded={isSubCoordinatorsOpen}
+            className="flex w-full lg:hidden min-h-[48px] items-center justify-between rounded-xl border border-champagne-gold bg-champagne-white px-5 py-3 text-left shadow-sm transition-colors duration-150 hover:border-royal-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+          >
+            <span className="font-[family-name:var(--font-cormorant)] text-2xl font-bold tracking-tight text-deep-emerald-green">
+              Sub Student Coordinators
+            </span>
+            <ChevronDown
+              className={`h-5 w-5 text-bronze transition-transform duration-200 ${
+                isSubCoordinatorsOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+
+          {/* Desktop Heading */}
+          <h2 className="hidden lg:block font-[family-name:var(--font-cormorant)] text-3xl font-bold tracking-tight text-deep-emerald-green">
+            Sub Student Coordinators
+          </h2>
+
+          <div
+            className={`${
+              isSubCoordinatorsOpen ? 'grid' : 'hidden'
+            } lg:grid mt-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6`}
+          >
+            {event.event_sub_coordinators.map((sub) => (
+              <div
+                key={sub.roll_no}
+                className="rounded-2xl border border-champagne-gold bg-champagne-white p-6 text-center shadow-sm"
+              >
+                <p className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-bold text-deep-emerald-green">
+                  {sub.name}
+                </p>
+                <p className="mt-1.5 text-sm font-semibold text-bronze tabular-nums">
+                  {sub.roll_no}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </main>
   );
