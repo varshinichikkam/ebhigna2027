@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { AnimatePresence, motion, useAnimationFrame, useReducedMotion } from 'motion/react';
 import { events } from '@/lib/eventsStore';
+import { GoldCornerAccents, GoldEventCard } from '@/components/goldEffects';
 
 const CURVE_PILLARS = [
   'Technology',
@@ -105,7 +106,7 @@ export default function EventsSection() {
   });
 
   return (
-    <section id="events" className="w-full bg-warm-ivory">
+    <section id="events" className="relative w-full bg-warm-ivory overflow-x-clip">
       {/* Curved wave transition with items gliding left-to-right along the curve */}
       <div
         ref={curveContainerRef}
@@ -141,13 +142,22 @@ export default function EventsSection() {
             className="block h-full w-full"
             aria-hidden="true"
           >
+            <defs>
+              <linearGradient id="eventsWaveGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#C6922E" stopOpacity="0.3" />
+                <stop offset="30%" stopColor="#D4AF37" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#F5D76E" stopOpacity="1" />
+                <stop offset="70%" stopColor="#E8C77A" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#C6922E" stopOpacity="0.3" />
+              </linearGradient>
+            </defs>
             <path
               d={`M0,${P0_Y} C480,${P1_Y} 960,${P2_Y} 1440,${P3_Y} L1440,${CURVE_HEIGHT} L0,${CURVE_HEIGHT} Z`}
               className="fill-warm-ivory"
             />
             <path
               d={`M0,${P0_Y} C480,${P1_Y} 960,${P2_Y} 1440,${P3_Y}`}
-              className="stroke-champagne-gold"
+              stroke="url(#eventsWaveGold)"
               strokeWidth="2"
               fill="none"
             />
@@ -156,8 +166,9 @@ export default function EventsSection() {
       </div>
 
       {/* Main Events Content on Warm Ivory */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
-        <div className="max-w-2xl">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
+        <GoldCornerAccents />
+        <div className="relative z-10 max-w-2xl">
           <h2 className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-5xl font-bold tracking-tight text-deep-emerald-green">
             Events
           </h2>
@@ -168,19 +179,18 @@ export default function EventsSection() {
         </div>
 
         {/* Editorial Two-Column Layout */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-14">
+        <div className="relative z-10 mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-12">
           {/* Left Side: Numbered Event List */}
-          <div className="lg:col-span-6 border-b border-champagne-gold/70">
+          <div className="lg:col-span-5 space-y-3.5">
             {events.map((event, idx) => {
               const isActive = event.id === activeEvent.id;
               const numLabel = String(idx + 1).padStart(2, '0');
               const hasFailed = failedImages[event.id];
 
               return (
-                <div
+                <GoldEventCard
                   key={event.id}
-                  role="button"
-                  tabIndex={0}
+                  isActive={isActive}
                   onMouseEnter={() => setActiveEventId(event.id)}
                   onFocus={() => setActiveEventId(event.id)}
                   onClick={() => router.push(`/openevent?id=${event.id}`)}
@@ -190,14 +200,11 @@ export default function EventsSection() {
                       router.push(`/openevent?id=${event.id}`);
                     }
                   }}
-                  className={`group border-t border-champagne-gold/70 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green ${
-                    isActive ? 'py-6 sm:py-8' : 'py-5 sm:py-6'
-                  }`}
                 >
-                  <div className="flex items-start gap-4 sm:gap-6">
+                  <div className="flex items-start gap-4 sm:gap-5">
                     <span
                       className={`mt-1.5 text-sm sm:text-base font-medium tabular-nums transition-colors duration-200 shrink-0 ${
-                        isActive ? 'text-bronze font-semibold' : 'text-sage-green'
+                        isActive ? 'text-gold-deep font-semibold' : 'text-sage-green group-hover:text-gold-deep'
                       }`}
                     >
                       {numLabel}
@@ -220,7 +227,7 @@ export default function EventsSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-royal-gold px-4 py-2 text-xs sm:text-sm font-semibold text-deep-emerald-green hover:bg-champagne-gold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-gold-deep/40 bg-gradient-to-r from-gold-deep via-metallic-gold to-gold-soft px-4 py-2 text-xs sm:text-sm font-semibold text-deep-emerald-green hover:from-metallic-gold hover:via-gold-bright hover:to-gold-soft hover:shadow-[0_0_18px_rgba(212,175,55,0.45)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
                         >
                           <span>Register Now</span>
                           <ArrowUpRight className="h-4 w-4" />
@@ -233,14 +240,14 @@ export default function EventsSection() {
 
                       {/* Mobile Poster directly below event details (no description on mobile) */}
                       <div className="mt-4 lg:hidden">
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-champagne-gold bg-deep-emerald-green shadow-sm">
+                        <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border-2 border-forest-green bg-creamy-white ring-1 ring-metallic-gold/65 shadow-[0_8px_24px_-8px_rgba(212,175,55,0.28)]">
                           {!hasFailed && event.cover_image ? (
                             <Image
                               src={event.cover_image}
                               alt={event.event_title}
                               fill
-                              sizes="(max-width: 1024px) 92vw, 480px"
-                              className="object-cover"
+                              sizes="(max-width: 1024px) 100vw, 60vw"
+                              className="object-contain object-center"
                               referrerPolicy="no-referrer"
                               onError={() => markImageFailed(event.id)}
                             />
@@ -285,13 +292,13 @@ export default function EventsSection() {
                       </AnimatePresence>
                     </div>
                   </div>
-                </div>
+                </GoldEventCard>
               );
             })}
           </div>
 
           {/* Right Side (Desktop): Active Event Image + Description below it */}
-          <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-24">
+          <div className="hidden lg:block lg:col-span-7 lg:sticky lg:top-24">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeEvent.id}
@@ -313,20 +320,20 @@ export default function EventsSection() {
                 }
                 className="w-full"
               >
-                {/* Framed Image with subtle offset accent border */}
+                {/* Framed Image with subtle offset metallic gold accent border */}
                 <div className="relative pr-4 pb-4">
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-4 left-4 right-0 bottom-0 border border-bronze/50"
+                    className="pointer-events-none absolute top-4 left-4 right-0 bottom-0 rounded-xl border border-metallic-gold/65"
                   />
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-deep-emerald-green border border-champagne-gold shadow-md">
+                  <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border-2 border-forest-green bg-creamy-white ring-1 ring-metallic-gold/75 shadow-[0_12px_32px_-8px_rgba(212,175,55,0.3)]">
                     {!failedImages[activeEvent.id] && activeEvent.cover_image ? (
                       <Image
                         src={activeEvent.cover_image}
                         alt={activeEvent.event_title}
                         fill
-                        sizes="50vw"
-                        className="object-cover"
+                        sizes="(max-width: 1024px) 100vw, 60vw"
+                        className="object-contain object-center"
                         referrerPolicy="no-referrer"
                         onError={() => markImageFailed(activeEvent.id)}
                       />

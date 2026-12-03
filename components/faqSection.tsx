@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { faqs } from '@/lib/faqsStore';
+import { GoldCornerAccents, GoldHoverCard, GoldSectionDivider } from '@/components/goldEffects';
 
 export default function FaqSection() {
   const [openId, setOpenId] = useState<number | null>(null);
@@ -16,9 +17,11 @@ export default function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full bg-warm-ivory border-t border-champagne-gold/50 py-14 sm:py-20"
+      className="relative w-full overflow-hidden bg-warm-ivory"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <GoldSectionDivider />
+      <GoldCornerAccents />
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         {/* Heading */}
         <div className="text-center">
           <h2 className="font-[family-name:var(--font-cormorant)] text-4xl sm:text-5xl font-bold tracking-tight text-deep-emerald-green">
@@ -31,15 +34,19 @@ export default function FaqSection() {
           {faqs.map((faq) => {
             const isOpen = openId === faq.id;
             return (
-              <div
+              <GoldHoverCard
                 key={faq.id}
-                className="overflow-hidden rounded-2xl border border-champagne-gold bg-champagne-white shadow-sm transition-colors duration-150"
+                className={
+                  isOpen
+                    ? 'border-gold-bright shadow-[0_12px_32px_-6px_rgba(212,175,55,0.34),0_0_18px_rgba(245,215,110,0.22)]'
+                    : ''
+                }
               >
                 <button
                   type="button"
                   onClick={() => toggleFaq(faq.id)}
                   aria-expanded={isOpen}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left cursor-pointer hover:bg-creamy-white/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-deep-emerald-green"
+                  className="relative z-10 flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left cursor-pointer hover:bg-creamy-white/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-deep-emerald-green"
                 >
                   <span className="text-base sm:text-lg font-semibold text-deep-emerald-green">
                     {faq.question}
@@ -51,7 +58,7 @@ export default function FaqSection() {
                         ? { duration: 0 }
                         : { duration: 0.2, ease: [0.16, 1, 0.3, 1] }
                     }
-                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-warm-ivory text-bronze"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-metallic-gold/45 bg-warm-ivory text-bronze transition-colors duration-300 group-hover:border-gold-bright"
                   >
                     <ChevronDown className="h-4 w-4" />
                   </motion.span>
@@ -78,13 +85,13 @@ export default function FaqSection() {
                       }
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-champagne-gold/40 px-5 py-4 sm:px-6 sm:py-5 text-sm sm:text-base leading-relaxed text-forest-green/90">
+                      <div className="relative z-10 border-t border-metallic-gold/30 px-5 py-4 sm:px-6 sm:py-5 text-sm sm:text-base leading-relaxed text-forest-green/90">
                         {faq.answer}
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </GoldHoverCard>
             );
           })}
         </div>

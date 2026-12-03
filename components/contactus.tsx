@@ -2,6 +2,11 @@
 
 import { FormEvent, useState } from 'react';
 import { Mail, Phone, Send } from 'lucide-react';
+import {
+  GoldCornerAccents,
+  GoldHoverCard,
+  GoldSectionDivider,
+} from '@/components/goldEffects';
 
 const WHATSAPP_TARGET = '917288848831';
 
@@ -52,9 +57,11 @@ export default function ContactUs() {
   return (
     <section
       id="contact-us"
-      className="w-full bg-creamy-white border-t border-champagne-gold/50"
+      className="relative w-full overflow-hidden bg-creamy-white"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <GoldSectionDivider />
+      <GoldCornerAccents />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-14">
           {/* Left Side: Direct Call, Mobile Numbers, Instagram & Email */}
           <div className="lg:col-span-5 flex flex-col items-start">
@@ -70,7 +77,7 @@ export default function ContactUs() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href="tel:7288848831"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-royal-gold px-6 py-3 text-sm sm:text-base font-semibold text-deep-emerald-green hover:bg-champagne-gold transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-gold-deep/40 bg-gradient-to-r from-gold-deep via-metallic-gold to-gold-soft px-6 py-3 text-sm sm:text-base font-semibold text-deep-emerald-green hover:from-metallic-gold hover:via-gold-bright hover:to-gold-soft hover:shadow-[0_0_22px_rgba(212,175,55,0.48)] transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
               >
                 <Phone className="h-4 w-4" />
                 <span>Call Now</span>
@@ -79,8 +86,8 @@ export default function ContactUs() {
 
             {/* Direct Contact Channels */}
             <div className="mt-6 w-full space-y-3">
-              <div className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-deep-emerald-green text-royal-gold shrink-0">
+              <GoldHoverCard className="flex min-h-[56px] items-center gap-3.5 rounded-xl px-4 py-3 hover:bg-warm-ivory/60">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-metallic-gold/55 bg-deep-emerald-green text-gold-bright transition-colors duration-300 group-hover:border-gold-bright shrink-0">
                   <Phone className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
@@ -101,27 +108,56 @@ export default function ContactUs() {
                     </a>
                   </div>
                 </div>
-              </div>
+              </GoldHoverCard>
 
               <a
                 href="https://www.instagram.com/ebhigna_2k27?utm_source=qr&bqrl=MXh2Yzhmbno2YWdoMA=="
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+                className="group relative overflow-hidden flex min-h-[56px] items-center gap-3.5 rounded-xl border border-metallic-gold/50 bg-champagne-white px-4 py-3 shadow-[0_6px_20px_-8px_rgba(212,175,55,0.2)] transition-all duration-300 ease-out hover:border-gold-bright hover:bg-warm-ivory/60 hover:shadow-[0_12px_32px_-6px_rgba(212,175,55,0.36),0_0_18px_rgba(245,215,110,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-deep-emerald-green text-royal-gold shrink-0">
-                  <svg xmlns="http://www.w3.org/2000/svg"
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-gold-bright to-transparent opacity-45 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-metallic-gold to-transparent opacity-25 transition-opacity duration-300 group-hover:opacity-90"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1.5 left-1.5 h-2 w-2 rounded-tl-[3px] border-t border-l border-gold-bright opacity-40 transition-opacity duration-300 group-hover:opacity-95"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1.5 right-1.5 h-2 w-2 rounded-tr-[3px] border-t border-r border-gold-bright opacity-40 transition-opacity duration-300 group-hover:opacity-95"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-1.5 left-1.5 h-2 w-2 rounded-bl-[3px] border-b border-l border-metallic-gold opacity-30 transition-opacity duration-300 group-hover:opacity-90"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-1.5 right-1.5 h-2 w-2 rounded-br-[3px] border-b border-r border-metallic-gold opacity-30 transition-opacity duration-300 group-hover:opacity-90"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-metallic-gold/15 transition-all duration-300 group-hover:ring-gold-bright/50"
+                />
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-metallic-gold/55 bg-deep-emerald-green text-gold-bright transition-colors duration-300 group-hover:border-gold-bright shrink-0">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth={2} 
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     className="h-4 w-4"
                   >
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="18" cy="6" r="1" fill="currentColor" />
+                    <rect x={2} y={2} width={20} height={20} rx={5} />
+                    <circle cx={12} cy={12} r={4} />
+                    <circle cx={18} cy={6} r={1} fill="currentColor" />
                   </svg>
                 </span>
                 <div className="min-w-0">
@@ -134,9 +170,37 @@ export default function ContactUs() {
 
               <a
                 href="mailto:ebhigna2k27@gmail.com"
-                className="flex min-h-[56px] items-center gap-3.5 rounded-xl border border-champagne-gold bg-champagne-white px-4 py-3 hover:border-royal-gold hover:bg-warm-ivory/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+                className="group relative overflow-hidden flex min-h-[56px] items-center gap-3.5 rounded-xl border border-metallic-gold/50 bg-champagne-white px-4 py-3 shadow-[0_6px_20px_-8px_rgba(212,175,55,0.2)] transition-all duration-300 ease-out hover:border-gold-bright hover:bg-warm-ivory/60 hover:shadow-[0_12px_32px_-6px_rgba(212,175,55,0.36),0_0_18px_rgba(245,215,110,0.24)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-deep-emerald-green text-royal-gold shrink-0">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-gold-bright to-transparent opacity-45 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-metallic-gold to-transparent opacity-25 transition-opacity duration-300 group-hover:opacity-90"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1.5 left-1.5 h-2 w-2 rounded-tl-[3px] border-t border-l border-gold-bright opacity-40 transition-opacity duration-300 group-hover:opacity-95"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1.5 right-1.5 h-2 w-2 rounded-tr-[3px] border-t border-r border-gold-bright opacity-40 transition-opacity duration-300 group-hover:opacity-95"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-1.5 left-1.5 h-2 w-2 rounded-bl-[3px] border-b border-l border-metallic-gold opacity-30 transition-opacity duration-300 group-hover:opacity-90"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-1.5 right-1.5 h-2 w-2 rounded-br-[3px] border-b border-r border-metallic-gold opacity-30 transition-opacity duration-300 group-hover:opacity-90"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-metallic-gold/15 transition-all duration-300 group-hover:ring-gold-bright/50"
+                />
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-metallic-gold/55 bg-deep-emerald-green text-gold-bright transition-colors duration-300 group-hover:border-gold-bright shrink-0">
                   <Mail className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
@@ -154,8 +218,44 @@ export default function ContactUs() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-champagne-gold bg-champagne-white p-6 sm:p-8 shadow-sm"
+              className="group relative overflow-hidden rounded-2xl border border-metallic-gold/55 bg-champagne-white p-6 sm:p-8 shadow-[0_10px_30px_-10px_rgba(212,175,55,0.22)] transition-all duration-300 ease-out hover:border-gold-bright hover:shadow-[0_14px_34px_-8px_rgba(212,175,55,0.36),0_0_18px_rgba(245,215,110,0.2)]"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold-bright to-transparent opacity-55 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-metallic-gold to-transparent opacity-30 transition-opacity duration-300 group-hover:opacity-90"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-6 left-0 w-px bg-gradient-to-b from-transparent via-gold-soft/75 to-transparent opacity-25 transition-opacity duration-300 group-hover:opacity-85"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-6 right-0 w-px bg-gradient-to-b from-transparent via-gold-soft/75 to-transparent opacity-25 transition-opacity duration-300 group-hover:opacity-85"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 rounded-tl-[4px] border-t border-l border-gold-bright opacity-50 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2.5 right-2.5 h-3 w-3 rounded-tr-[4px] border-t border-r border-gold-bright opacity-50 transition-opacity duration-300 group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2.5 left-2.5 h-3 w-3 rounded-bl-[4px] border-b border-l border-metallic-gold opacity-40 transition-opacity duration-300 group-hover:opacity-95"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-2.5 right-2.5 h-3 w-3 rounded-br-[4px] border-b border-r border-metallic-gold opacity-40 transition-opacity duration-300 group-hover:opacity-95"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-metallic-gold/15 transition-all duration-300 group-hover:ring-gold-bright/45"
+              />
               <h3 className="font-[family-name:var(--font-cormorant)] text-2xl sm:text-3xl font-bold text-deep-emerald-green">
                 Send an Enquiry
               </h3>
@@ -255,7 +355,7 @@ export default function ContactUs() {
               <div className="mt-6">
                 <button
                   type="submit"
-                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-royal-gold px-7 py-3 text-sm sm:text-base font-semibold text-deep-emerald-green hover:bg-champagne-gold transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-gold-deep/40 bg-gradient-to-r from-gold-deep via-metallic-gold to-gold-soft px-7 py-3 text-sm sm:text-base font-semibold text-deep-emerald-green hover:from-metallic-gold hover:via-gold-bright hover:to-gold-soft hover:shadow-[0_0_22px_rgba(212,175,55,0.48)] transition-all duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-emerald-green"
                 >
                   <Send className="h-4 w-4" />
                   <span>Send Enquiry</span>

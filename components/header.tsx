@@ -19,14 +19,14 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-deep-emerald-green/75 backdrop-blur-md supports-[backdrop-filter]:bg-deep-emerald-green/65 border-b border-champagne-gold/30 shadow-sm">
+    <header className="sticky top-0 z-50 w-full bg-deep-emerald-green/75 backdrop-blur-md supports-[backdrop-filter]:bg-deep-emerald-green/65 shadow-sm after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-metallic-gold/75 after:to-transparent">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 lg:px-8 py-3">
         {/* Zone 1: Circular Logo + Bright Golden Title */}
         <Link
           href="/#home"
-          className="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold"
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright"
         >
-          <span className="relative h-10 w-10 sm:h-11 sm:w-11 overflow-hidden rounded-full border-2 border-royal-gold bg-forest-green shrink-0">
+          <span className="relative h-10 w-10 sm:h-11 sm:w-11 overflow-hidden rounded-full border-2 border-metallic-gold bg-forest-green shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.3)]">
             <Image
               src="/ebhigna2027_logo.png"
               alt="Ebhigna 2027 Logo"
@@ -51,7 +51,7 @@ export default function Header() {
             <Link
               key={link.label}
               href={link.href}
-              className="relative py-1 text-sm font-medium text-champagne-white hover:text-royal-gold transition-colors duration-150 whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-royal-gold hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-royal-gold rounded-sm"
+              className="relative py-1 text-sm font-medium text-champagne-white hover:text-gold-bright transition-colors duration-150 whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-gradient-to-r after:from-metallic-gold after:to-gold-bright hover:after:w-full after:transition-all after:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-bright rounded-sm"
             >
               {link.label}
             </Link>
@@ -62,7 +62,7 @@ export default function Header() {
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <Link
             href="/#events"
-            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-royal-gold px-5 py-2.5 text-sm font-semibold text-deep-emerald-green hover:bg-champagne-gold transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-gold"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-gold-deep/40 bg-gradient-to-r from-gold-deep via-metallic-gold to-gold-soft px-5 py-2.5 text-sm font-semibold text-deep-emerald-green hover:from-metallic-gold hover:via-gold-bright hover:to-gold-soft hover:shadow-[0_0_20px_rgba(212,175,55,0.48)] transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-gold"
           >
             Register Now
           </Link>
@@ -107,7 +107,7 @@ export default function Header() {
                 <Link
                   href="/#events"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-royal-gold px-5 py-2.5 text-sm font-semibold text-deep-emerald-green hover:bg-champagne-gold transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-gold"
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-lg border border-gold-deep/40 bg-gradient-to-r from-gold-deep via-metallic-gold to-gold-soft px-5 py-2.5 text-sm font-semibold text-deep-emerald-green hover:from-metallic-gold hover:via-gold-bright hover:to-gold-soft hover:shadow-[0_0_18px_rgba(212,175,55,0.45)] transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-gold"
                 >
                   Register Now
                 </Link>

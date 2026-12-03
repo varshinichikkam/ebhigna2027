@@ -85,7 +85,7 @@ export const mediaCoordinators: TechMediaCoordinatorInfo[] = [
     roll_no: '24A31A43B9',
   },
   {
-    name: 'Rai Nooka raju',
+    name: 'Rai Nooka Raju',
     roll_no: '24A31A43C1',
   },
   {

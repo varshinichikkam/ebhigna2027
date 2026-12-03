@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { GoldCornerAccents, GoldSectionDivider } from '@/components/goldEffects';
 
 const FOOTER_LINKS = [
   { label: 'Home', href: '#home' },
@@ -11,12 +12,14 @@ const FOOTER_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-deep-emerald-green text-champagne-white border-t border-champagne-gold/30">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+    <footer className="relative w-full overflow-hidden bg-deep-emerald-green text-champagne-white">
+      <GoldSectionDivider />
+      <GoldCornerAccents variant="dark" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           {/* Brand Lockup */}
           <div className="flex items-center gap-3">
-            <span className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-royal-gold bg-forest-green shrink-0">
+            <span className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-metallic-gold bg-forest-green shrink-0 shadow-[0_0_12px_rgba(212,175,55,0.3)]">
               <Image
                 src="/ebhigna2027_logo.png"
                 alt="Ebhigna 2027 Logo"
@@ -54,9 +57,15 @@ export default function Footer() {
         </div>
 
         {/* Divider & Copyright */}
-        <div className="mt-8 pt-6 border-t border-champagne-gold/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-champagne-gold/80">
+        <div className="mt-8">
+          <div
+            aria-hidden="true"
+            className="h-px w-full bg-gradient-to-r from-transparent via-metallic-gold/55 to-transparent"
+          />
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-gold-soft/85">
           <p>&copy; 2027 Ebhigna 2027. All rights reserved.</p>
           <p className="text-light-gold/75">8th &amp; 9th January 2027 · Online Mode</p>
+          </div>
         </div>
       </div>
     </footer>

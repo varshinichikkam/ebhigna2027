@@ -33,8 +33,7 @@ export const events: Event[] = [
   {
     id: 1,
     event_title: 'CLUE FUSION',
-    cover_image:
-      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1200&q=80',
+    cover_image: '/cluefusionposter.jpeg',
     sub_heading: 'Four Clues. One Connection.',
     description:
       'Clue Fusion is a fun and brain-teasing game where participants are given four related words or clues and must identify the single concept that connects all of them. The challenge is to think logically, recognize patterns, and find the common theme.\n\nExample: Neural Network • Recurrent Network • Layers • Connections → Deep Learning',
@@ -61,7 +60,7 @@ export const events: Event[] = [
 
     event_student_coordinators: [
       {
-        name: 'Amara Sri loukya',
+        name: 'Amara Sri Loukya',
         image: '/cluefusionc1.jpeg',
         roll_no: '24A31A4367',
       },
@@ -78,11 +77,11 @@ export const events: Event[] = [
         roll_no: '24A31A43F3',
       },
       {
-        name: 'M.Venakata Pardhu',
+        name: 'M.Venkata Pardhu',
         roll_no: '24A31A43H6',
       },
       {
-        name: 'Padamavathi sana',
+        name: 'Padmavathi Sana',
         roll_no: '24A31A4326',
       },
       {
@@ -99,18 +98,17 @@ export const events: Event[] = [
   {
     id: 2,
     event_title: 'BUG2GOLD',
-    cover_image:
-      'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80',
+    cover_image: '/bug2goldposter.jpeg',
     sub_heading: 'Debug Your Way to Glory',
     description:
       'BUG2GOLD is a coding challenge event where participants test their programming skills, logical thinking, debugging ability, and problem-solving speed through three exciting rounds. From finding errors to solving hidden problems and recreating code from outputs, participants must prove their coding skills to reach the gold!',
     registration_link:
-      'https://docs.google.com/forms/d/e/1FAIpQLSc4JemTAMoYozToZkDZXucxBWl68g68WQ8EH9AvpfhmzUdnhw/viewform?usp=header',
+      'https://docs.google.com/forms/d/e/1FAIpQLSdXK4aVfiYj8nBo2cRHC-sd4pE4KFqWVT0GywxUG3liZz08cw/viewform',
 
     guidelines: [
       'Participants must compete in three challenging rounds.',
       'Round 1 – ERRATIX: Identify and correct errors in the given buggy code.',
-      'Round 2 – Code Clash: Uncover hidden programming problems and solve them.',
+      'Round 2 – Code Clash: Complete the code by filling in the missing parts.',
       'Round 3 – Reverse Coding: Recreate the code using the given output.',
       'Participants must follow the specified programming language requirements.',
       'Correctness, logic, accuracy, and completion time will be considered.',
@@ -135,7 +133,7 @@ export const events: Event[] = [
       {
         name: 'P.Sri kavya',
         image: '/bug2goldc2.jpeg',
-        roll_no: '25A25A4315',
+        roll_no: '25A35A4315',
       },
     ],
 
@@ -161,7 +159,7 @@ export const events: Event[] = [
         roll_no: '24A31A43F0',
       },
       {
-        name: 'Ishana shikalgar',
+        name: 'Ishana Shikalgar',
         roll_no: '24A31A43E2',
       },
     ],
@@ -170,13 +168,12 @@ export const events: Event[] = [
   {
     id: 3,
     event_title: 'PROMPT TO PROFIT',
-    cover_image:
-      'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
+    cover_image: '/prompttoprofitposter.jpeg',
     sub_heading: 'Turn Waste into Worth with AI!',
     description:
       'Prompt to Profit is an online event where participants receive a waste item and use AI tools to transform it into a useful, innovative, or valuable product. They showcase their idea and explain how AI helped them reinvent the waste.\n\nExample: A plastic bottle → AI-generated idea of a self-watering plant pot.',
     registration_link:
-      'https://docs.google.com/forms/d/e/1FAIpQLSeA9ak3kpvH7sQpOl5OTqWp52wPbWY8_hVnTeDcC8IIyyEY9A/viewform?usp=publish-editor',
+      'https://docs.google.com/forms/d/e/1FAIpQLSeA9ak3kpvH7sQpOl5OTqWp52wPbWY8_hVnTeDcC8IIyyEY9A/viewform',
 
     guidelines: [
       'The event will be conducted in online mode.',
@@ -212,7 +209,7 @@ export const events: Event[] = [
 
     event_sub_coordinators: [
       {
-        name: 'M chandrakumar',
+        name: 'M Chandrakumar',
         roll_no: '24A31A43B3',
       },
       {
@@ -237,13 +234,12 @@ export const events: Event[] = [
   {
     id: 4,
     event_title: 'APEX AI: THE MACHINE MIND GALLERY',
-    cover_image:
-      'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80',
+    cover_image: '/apexaiposter.jpeg',
     sub_heading: 'Where Intelligence Meets Innovation.',
     description:
       'APEX AI: The Machine Mind Gallery is a project expo showcasing innovative AI-based projects. Participants present their intelligent solutions, demonstrate their models, and explore how AI can solve real-world problems through creativity and technology.',
     registration_link:
-      'https://docs.google.com/forms/d/e/1FAIpQLSeSke6xu8Z_QTafFNFwY4H-s2UCxOs9YTwq27zPBFgWnW2iEw/viewform?usp=header',
+      'https://docs.google.com/forms/d/e/1FAIpQLSftOq4nCff18Z5KCwQOZqoHtlB38uk2AoyNUei_67Y7sNZNRA/viewform?usp=header',
 
     guidelines: [
       'Participants must present an AI-based project or working prototype.',
@@ -272,7 +268,7 @@ export const events: Event[] = [
       },
       {
         name: 'Md.Masthan Ahmed',
-        image: '/apexaic2.png',
+        image: '/apexaic2.jpeg',
         roll_no: '24A31A43H7',
       },
     ],
