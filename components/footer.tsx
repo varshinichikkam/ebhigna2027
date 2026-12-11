@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Sparkles } from 'lucide-react';
 import { GoldCornerAccents, GoldSectionDivider } from '@/components/goldEffects';
 
 const FOOTER_LINKS = [
@@ -35,6 +36,13 @@ export default function Footer() {
               </p>
               <p className="text-xs sm:text-sm text-light-gold/80">
                 Department of CSE (Artificial Intelligence) · Pragati University
+              </p>
+              <p className="mt-2 inline-flex flex-wrap items-center gap-1.5 rounded-md border border-metallic-gold/60 bg-forest-green/80 px-3 py-1 text-xs sm:text-sm text-champagne-white shadow-[0_0_16px_rgba(245,215,110,0.24)]">
+                <Sparkles className="h-3.5 w-3.5 text-gold-bright shrink-0" aria-hidden="true" />
+                <span>Website created by</span>
+                <span className="font-semibold text-gold-bright">
+                  Ch. S. Varshini  (24A31A43D8)
+                </span>
               </p>
             </div>
           </div>
