@@ -41,7 +41,7 @@ export default function Footer() {
                 <Sparkles className="h-3.5 w-3.5 text-gold-bright shrink-0" aria-hidden="true" />
                 <span>Website created by</span>
                 <span className="font-semibold text-gold-bright">
-                  Ch. S. Varshini  (24A31A43D8)
+                  Ch. S. Varshini  (24A31A43D8) , Ch . Praveen (24A31A43G8)
                 </span>
               </p>
             </div>
