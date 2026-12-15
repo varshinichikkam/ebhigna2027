@@ -154,14 +154,7 @@ export const events: Event[] = [
         name: 'Kunapureddi Pavani',
         roll_no: '25A35A4314',
       },
-      {
-        name: 'Bhuvana Sree Megham',
-        roll_no: '24A31A43F0',
-      },
-      {
-        name: 'Ishana Shikalgar',
-        roll_no: '24A31A43E2',
-      },
+    
     ],
   },
 
@@ -275,24 +268,24 @@ export const events: Event[] = [
 
     event_sub_coordinators: [
       {
-        name: 'Kotha . S. V. M. Sri Mourya',
-        roll_no: '24A31A43H3',
+        name: 'Ch. Praveen',
+        roll_no: '24A31A43G8',
       },
       {
         name: 'Nageswari Vasireddy',
         roll_no: '24A31A4330',
       },
       {
-        name: 'Dasari Eesha sri',
-        roll_no: '24A31A4373',
+        name: 'P. Ganesh ',
+        roll_no: '24A31A4360',
       },
       {
         name: 'Dudala Younis',
         roll_no: '24A31A4307',
       },
       {
-        name: 'G Prathyusha',
-        roll_no: '24A31A4374',
+        name: 'P.Lokesh',
+        roll_no: ' 24A31A4358',
       },
     ],
   },
